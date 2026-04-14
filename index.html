@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>סיטי פרויקטים — ניהול רוכשים</title>
+<link rel="icon" href="https://www.citypro.co.il/wp-content/uploads/2021/08/logo-1.svg"/>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#080d17;--bg2:#0c1322;--card:#101a2c;--surface:#142035;--border:rgba(201,162,39,0.12);--border2:rgba(201,162,39,0.22);--gold:#c9a227;--gold-light:#e8c868;--gold-glow:rgba(201,162,39,0.08);--text:#f0ece4;--sub:#8a9ab5;--muted:#5a6a80;--green:#34d399;--red:#f87171}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Heebo',sans-serif;background:var(--bg);color:var(--text);direction:rtl;min-height:100vh}
+#root{display:flex;min-height:100vh}
+
+.side{width:260px;background:linear-gradient(180deg,#0a1220,#080d17);border-left:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;right:0;height:100vh;overflow-y:auto;z-index:100}
+.side-logo{padding:18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.side-logo img{height:34px}
+.side-logo h1{font-family:'Rubik';font-size:15px;font-weight:700;color:var(--gold)}
+.side-logo span{display:block;font-size:10px;color:var(--muted);margin-top:1px}
+.side-sec{padding:16px 14px 6px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--gold);opacity:.5}
+.si{display:flex;align-items:center;gap:9px;padding:9px 14px;margin:1px 8px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:500;color:var(--sub);transition:all .15s;border:1px solid transparent}
+.si:hover{background:var(--gold-glow);color:var(--text)}
+.si.active{background:var(--gold-glow);color:var(--gold);border-color:var(--border)}
+.si .badge{margin-right:auto;background:var(--red);color:#fff;font-size:10px;font-weight:700;padding:1px 7px;border-radius:10px}
+.si .cnt{margin-right:auto;font-size:11px;color:var(--muted)}
+
+.main{flex:1;margin-right:260px;overflow-y:auto;min-height:100vh}
+.ph{background:linear-gradient(135deg,#0c1322,#1a2744,#0c1322);padding:28px 36px;border-bottom:1px solid var(--border)}
+.ph h2{font-family:'Rubik';font-size:22px;font-weight:700;color:var(--gold-light)}
+.ph p{color:var(--sub);font-size:13px;margin-top:2px}
+.gold-line{height:1px;background:linear-gradient(90deg,transparent,rgba(201,162,39,.25),transparent)}
+.pb{padding:24px 36px}
+
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:22px}
+.sc{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:15px;transition:all .2s;cursor:pointer}
+.sc:hover{border-color:var(--border2);transform:translateY(-1px)}
+.sc .sl{font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.sc .sv{font-family:'Rubik';font-size:22px;font-weight:700}
+.sc .ss{font-size:11px;color:var(--sub);margin-top:2px}
+
+.summary-bar{display:flex;align-items:center;gap:28px;margin-bottom:22px;padding:22px;background:var(--card);border:1px solid var(--border);border-radius:13px}
+.donut{position:relative;flex-shrink:0}
+.donut-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Rubik';font-size:22px;font-weight:700;color:var(--gold-light)}
+
+.as{background:var(--card);border:1px solid var(--border);border-radius:11px;overflow:hidden;margin-bottom:22px}
+.as-h{padding:12px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:9px;font-weight:700;font-size:14px;color:var(--gold-light)}
+table{width:100%;border-collapse:collapse}
+th{text-align:right;padding:8px 14px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);background:var(--surface);border-bottom:1px solid var(--border)}
+td{padding:9px 14px;font-size:12px;border-bottom:1px solid rgba(201,162,39,.06)}
+tr:hover td{background:rgba(201,162,39,.03)}
+tr{cursor:pointer}
+
+.bg{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;margin-bottom:22px}
+.buyer-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:all .2s;cursor:pointer}
+.buyer-card:hover{border-color:var(--gold);box-shadow:0 0 24px rgba(201,162,39,.06);transform:translateY(-2px)}
+.avatar{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;background:rgba(201,162,39,.1);color:var(--gold);flex-shrink:0}
+
+.search-bar{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:9px;padding:4px 14px;margin-bottom:12px}
+.search-bar:focus-within{border-color:var(--gold)}
+.search-bar input{border:none;background:transparent;flex:1;padding:6px 0;color:var(--text);font-family:'Heebo';font-size:13px;outline:none}
+
+.ftabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.ftab{padding:5px 14px;border-radius:7px;font-family:'Heebo';font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--sub);transition:all .15s}
+.ftab:hover{border-color:var(--border2);color:var(--text)}
+.ftab.active{background:var(--gold-glow);color:var(--gold);border-color:var(--gold)}
+
+.progress{background:var(--bg2);border-radius:5px;height:5px;overflow:hidden;margin-bottom:5px}
+.progress-fill{height:100%;border-radius:5px;transition:width .6s}
+
+.badge-s{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:16px;font-size:11px;font-weight:600}
+
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal{background:var(--bg);border:1px solid var(--border);border-radius:15px;width:100%;max-width:750px;max-height:90vh;overflow-y:auto}
+.modal-h{padding:20px 26px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--bg);z-index:10}
+.modal-h h2{font-family:'Rubik';font-size:19px;font-weight:700;color:var(--gold-light)}
+.close-btn{width:34px;height:34px;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--sub);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.close-btn:hover{border-color:var(--gold);color:var(--gold)}
+.modal-b{padding:20px 26px}
+.ds{margin-bottom:18px}
+.ds h4{font-size:11px;font-weight:700;color:var(--gold);opacity:.7;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.df{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:10px 13px}
+.df label{display:block;font-size:10px;color:var(--muted);margin-bottom:2px;font-weight:600;text-transform:uppercase}
+.df .val{font-size:13px;font-weight:600}
+.pay-row{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:10px 14px;display:flex;align-items:center;gap:12px;margin-bottom:7px}
+.pay-row:hover{border-color:var(--border2)}
+.pay-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.btn{padding:7px 16px;border-radius:8px;font-family:'Heebo';font-size:13px;font-weight:600;cursor:pointer;border:none;display:inline-flex;align-items:center;gap:5px;transition:all .15s}
+.btn-gold{background:var(--gold);color:#080d17}
+.btn-gold:hover{background:var(--gold-light)}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--sub)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:12px 24px;border-radius:10px;font-weight:600;font-size:14px;z-index:2000;box-shadow:0 8px 30px rgba(0,0,0,.4);background:var(--green);color:#080d17}
+
+.loading{display:flex;align-items:center;justify-content:center;min-height:100vh;font-size:18px;color:var(--gold)}
+
+@media(max-width:768px){
+  .side{display:none}
+  .main{margin-right:0}
+  .ph{padding:18px}
+  .pb{padding:16px}
+  .bg{grid-template-columns:1fr}
+  .sg{grid-template-columns:repeat(2,1fr)}
+  .dg{grid-template-columns:1fr}
+  .summary-bar{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+<div id="root"><div class="loading">טוען נתונים...</div></div>
+
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<script type="text/babel">
+const {useState,useEffect,useMemo,useRef} = React;
+
+const LOGO = "https://www.citypro.co.il/wp-content/uploads/2021/08/logo-footer.svg";
+const fmt=n=>new Intl.NumberFormat("he-IL",{style:"currency",currency:"ILS",maximumFractionDigits:0}).format(n);
+const fmtDate=d=>d?new Date(d).toLocaleDateString("he-IL"):"—";
+const daysUntil=d=>Math.ceil((new Date(d)-new Date())/86400000);
+const SM={paid:{l:"שולם",c:"#34d399",bg:"rgba(52,211,153,.1)"},upcoming:{l:"קרוב",c:"#c9a227",bg:"rgba(201,162,39,.1)"},overdue:{l:"באיחור",c:"#f87171",bg:"rgba(248,113,113,.1)"},pending:{l:"ממתין",c:"#64748b",bg:"rgba(100,116,139,.08)"}};
+
+const Badge=({s})=>{const st=SM[s]||SM.pending;return<span className="badge-s" style={{background:st.bg,color:st.c}}><span style={{width:6,height:6,borderRadius:"50%",background:st.c,display:"inline-block"}}/>{st.l}</span>};
+
+const Ico=({d,size=18,color="currentColor"})=><svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={d}/></svg>;
+
+const Donut=({pct,size=100})=>{
+  const r=size/2-8;const c=2*Math.PI*r;const off=c-(pct/100)*c;
+  return<div className="donut" style={{width:size,height:size}}>
+    <svg width={size} height={size} style={{transform:"rotate(-90deg)"}}>
+      <circle cx={size/2} cy={size/2} r={r} fill="none" stroke="rgba(201,162,39,.1)" strokeWidth="7"/>
+      <circle cx={size/2} cy={size/2} r={r} fill="none" stroke="#34d399" strokeWidth="7" strokeDasharray={c} strokeDashoffset={off} strokeLinecap="round" style={{transition:"stroke-dashoffset 1s"}}/>
+    </svg>
+    <div className="donut-text">{pct}%</div>
+  </div>;
+};
+
+function App(){
+  const[projects,setProjects]=useState(null);
+  const[view,setView]=useState("home");
+  const[selBuyer,setSelBuyer]=useState(null);
+  const[searchQ,setSearchQ]=useState("");
+  const[filter,setFilter]=useState("all");
+  const[toast,setToast]=useState(null);
+
+  useEffect(()=>{
+    fetch("data.json").then(r=>r.json()).then(data=>{
+      // Ensure all buyers have documents array
+      data.forEach(p=>p.buyers.forEach(b=>{
+        if(!b.documents)b.documents=[];
+        if(!b.phone)b.phone="";
+        if(!b.email)b.email="";
+        if(!b.notes)b.notes="";
+      }));
+      setProjects(data);
+    }).catch(e=>{
+      console.error("Failed to load data:",e);
+      setProjects([]);
+    });
+  },[]);
+
+  if(!projects) return<div className="loading">טוען נתונים...</div>;
+
+  const overdueCount=projects.reduce((s,p)=>s+p.buyers.reduce((s2,b)=>s2+b.payments.filter(x=>x.status==="overdue").length,0),0);
+  const tBuyers=projects.reduce((s,p)=>s+p.buyers.length,0);
+  const tRev=projects.reduce((s,p)=>s+p.buyers.reduce((s2,b)=>s2+b.totalPrice,0),0);
+  const tPaid=projects.reduce((s,p)=>s+p.buyers.reduce((s2,b)=>s2+b.payments.filter(x=>x.status==="paid").reduce((s3,x)=>s3+x.amount,0),0),0);
+  const pct=tRev>0?Math.round(tPaid/tRev*100):0;
+
+  const upcoming=[];
+  projects.forEach(p=>p.buyers.forEach(b=>b.payments.forEach(pay=>{
+    if(pay.status==="upcoming"||pay.status==="overdue")
+      upcoming.push({...pay,buyerName:b.name,unit:b.unit,projectName:p.name,projectId:p.id,buyerId:b.id});
+  })));
+
+  const curProj=projects.find(p=>p.id===view);
+
+  const filterBuyers=(buyers)=>{
+    let list=buyers;
+    if(searchQ){const q=searchQ.trim();list=list.filter(b=>b.name.includes(q)||b.unit.includes(q)||(b.phone||"").includes(q));}
+    if(filter==="overdue")list=list.filter(b=>b.payments.some(p=>p.status==="overdue"));
+    else if(filter==="upcoming")list=list.filter(b=>b.payments.some(p=>p.status==="upcoming"));
+    else if(filter==="ok")list=list.filter(b=>!b.payments.some(p=>p.status==="overdue"||p.status==="upcoming"));
+    return list;
+  };
+
+  const BuyerCard=({buyer,projName})=>{
+    const paid=buyer.payments.filter(p=>p.status==="paid").reduce((s,p)=>s+p.amount,0);
+    const p=buyer.totalPrice>0?Math.round(paid/buyer.totalPrice*100):0;
+    const hasOD=buyer.payments.some(x=>x.status==="overdue");
+    const next=buyer.payments.find(x=>x.status!=="paid");
+    return<div className="buyer-card" onClick={()=>setSelBuyer(buyer)}>
+      <div style={{padding:"16px 18px",display:"flex",alignItems:"center",justifyContent:"space-between"}}>
+        <div style={{display:"flex",alignItems:"center"}}>
+          <div className="avatar">{buyer.name.split(" ").map(w=>w[0]).join("").slice(0,2)}</div>
+          <div style={{marginRight:12}}><div style={{fontSize:14,fontWeight:700}}>{buyer.name}</div><div style={{fontSize:11,color:"var(--muted)"}}>{buyer.unit}{projName?` • ${projName}`:""}</div></div>
+        </div>
+        {hasOD&&<span style={{width:8,height:8,borderRadius:"50%",background:"var(--red)",display:"inline-block"}}/>}
+      </div>
+      <div style={{padding:"0 18px 14px"}}>
+        <div className="progress"><div className="progress-fill" style={{width:`${p}%`,background:hasOD?"linear-gradient(90deg,#34d399,#f87171)":"linear-gradient(90deg,#34d399,var(--gold))"}}/></div>
+        <div style={{display:"flex",justifyContent:"space-between",fontSize:11,color:"var(--sub)"}}><span>{p}% שולם</span><span style={{fontFamily:"Rubik",fontWeight:600}}>{fmt(paid)} / {fmt(buyer.totalPrice)}</span></div>
+      </div>
+      {next&&<div style={{padding:"8px 18px",background:"var(--surface)",fontSize:11,display:"flex",justifyContent:"space-between",borderTop:"1px solid var(--border)"}}><span>הבא: {next.label.substring(0,35)}</span><span style={{fontFamily:"Rubik",fontWeight:700,color:next.status==="overdue"?"var(--red)":"var(--text)"}}>{fmt(next.amount)}</span></div>}
+    </div>;
+  };
+
+  return<>
+    <div className="side">
+      <div className="side-logo">
+        <img src={LOGO} alt="" onError={e=>{e.target.style.display="none"}}/>
+        <div><h1>סיטי פרויקטים</h1><span>ניהול רוכשים</span></div>
+      </div>
+      <div className="side-sec">ראשי</div>
+      <div className={`si ${view==="home"?"active":""}`} onClick={()=>{setView("home");setSearchQ("");setFilter("all");}}>
+        <Ico d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z M9 22V12h6v10"/> דף הבית
+        {overdueCount>0&&<span className="badge">{overdueCount}</span>}
+      </div>
+      <div className="side-sec">פרויקטים ({projects.length})</div>
+      {projects.map(p=><div key={p.id} className={`si ${view===p.id?"active":""}`} onClick={()=>{setView(p.id);setSearchQ("");setFilter("all");}}>
+        <Ico d="M3 21h18 M5 21V7l8-4v18 M19 21V11l-6-4 M9 9h1 M9 13h1 M9 17h1"/> {p.name}
+        <span className="cnt">{p.buyers.length}</span>
+      </div>)}
+      <div style={{flex:1}}/>
+      <div style={{padding:"10px 14px 14px",fontSize:9,color:"var(--muted)",textAlign:"center",opacity:.5}}>© סיטי פרויקטים יזמות והתחדשות עירונית</div>
+    </div>
+
+    <div className="main">
+      {/* HOME */}
+      {view==="home"&&<>
+        <div className="ph"><h2>סיטי פרויקטים — סיכום כללי</h2><p>הבית שחלמתם עליו | ניהול רוכשים ותשלומים</p></div>
+        <div className="gold-line"/>
+        <div className="pb">
+          <div className="summary-bar">
+            <Donut pct={pct}/>
+            <div style={{flex:1}}>
+              <div style={{fontFamily:"Rubik",fontSize:20,fontWeight:700,color:"var(--gold-light)",marginBottom:4}}>אחוז גבייה: {pct}%</div>
+              <div style={{fontSize:13,color:"var(--sub)",lineHeight:1.7}}>התקבל {fmt(tPaid)} מתוך {fmt(tRev)}<br/>{projects.length} פרויקטים • {tBuyers} רוכשים</div>
+            </div>
+          </div>
+          <div className="sg">
+            <div className="sc"><div className="sl">פרויקטים</div><div className="sv">{projects.length}</div></div>
+            <div className="sc"><div className="sl">רוכשים</div><div className="sv">{tBuyers}</div></div>
+            <div className="sc"><div className="sl">באיחור</div><div className="sv" style={{color:overdueCount?"var(--red)":"var(--green)"}}>{overdueCount}</div></div>
+            <div className="sc"><div className="sl">תשלומים קרובים</div><div className="sv" style={{color:"var(--gold)"}}>{upcoming.length}</div></div>
+          </div>
+
+          {upcoming.length>0&&<div className="as"><div className="as-h"><Ico d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z M12 9v4 M12 17h.01" color="var(--gold)"/> התראות ({upcoming.length})</div>
+            <table><thead><tr><th>רוכש</th><th>פרויקט</th><th>תשלום</th><th>סכום</th><th>סטטוס</th></tr></thead>
+            <tbody>{upcoming.slice(0,15).map((u,i)=><tr key={i} onClick={()=>{const pr=projects.find(p=>p.id===u.projectId);const bu=pr?.buyers.find(b=>b.id===u.buyerId);if(bu)setSelBuyer(bu);}}><td style={{fontWeight:600}}>{u.buyerName}</td><td>{u.projectName}</td><td style={{fontSize:11}}>{u.label.substring(0,30)}</td><td style={{fontFamily:"Rubik",fontWeight:600}}>{fmt(u.amount)}</td><td><Badge s={u.status}/></td></tr>)}</tbody></table>
+          </div>}
+
+          <div style={{fontSize:16,fontWeight:700,marginBottom:12,color:"var(--gold-light)"}}>פרויקטים</div>
+          <div className="sg" style={{gridTemplateColumns:"repeat(auto-fill,minmax(250px,1fr))"}}>
+            {projects.map(p=>{const pp=p.buyers.reduce((s,b)=>s+b.payments.filter(x=>x.status==="paid").reduce((s2,x)=>s2+x.amount,0),0);const pt=p.buyers.reduce((s,b)=>s+b.totalPrice,0);const po=p.buyers.reduce((s,b)=>s+b.payments.filter(x=>x.status==="overdue").length,0);const pc=pt>0?Math.round(pp/pt*100):0;
+              return<div key={p.id} className="sc" onClick={()=>{setView(p.id);setSearchQ("");setFilter("all");}}>
+                <div style={{display:"flex",justifyContent:"space-between",marginBottom:8}}><div><div style={{fontFamily:"Rubik",fontSize:15,fontWeight:700,color:"var(--gold-light)"}}>{p.name}</div><div style={{fontSize:11,color:"var(--muted)"}}>{p.location} • {p.buyers.length} רוכשים</div></div></div>
+                <div className="progress"><div className="progress-fill" style={{width:`${pc}%`,background:"linear-gradient(90deg,var(--green),var(--gold))"}}/></div>
+                <div style={{display:"flex",justifyContent:"space-between",fontSize:11,color:"var(--sub)"}}><span>{pc}%</span><span>{fmt(pp)} / {fmt(pt)}</span></div>
+                {po>0&&<div style={{marginTop:6,fontSize:11,color:"var(--red)"}}>{po} באיחור</div>}
+              </div>;})}
+          </div>
+        </div>
+      </>}
+
+      {/* PROJECT */}
+      {curProj&&<>
+        <div className="ph"><h2>{curProj.name}</h2><p>{curProj.location} • {curProj.buyers.length} רוכשים</p></div>
+        <div className="gold-line"/>
+        <div className="pb">
+          {(()=>{const pp=curProj.buyers.reduce((s,b)=>s+b.payments.filter(x=>x.status==="paid").reduce((s2,x)=>s2+x.amount,0),0);const pt=curProj.buyers.reduce((s,b)=>s+b.totalPrice,0);const po=curProj.buyers.reduce((s,b)=>s+b.payments.filter(x=>x.status==="overdue").length,0);const pu=curProj.buyers.reduce((s,b)=>s+b.payments.filter(x=>x.status==="upcoming").length,0);
+            return<div className="sg"><div className="sc"><div className="sl">מכירות</div><div className="sv" style={{fontSize:18}}>{fmt(pt)}</div></div><div className="sc"><div className="sl">התקבל</div><div className="sv" style={{fontSize:18,color:"var(--green)"}}>{fmt(pp)}</div><div className="ss">{pt>0?Math.round(pp/pt*100):0}%</div></div><div className="sc"><div className="sl">באיחור</div><div className="sv" style={{color:po?"var(--red)":"var(--green)"}}>{po}</div></div><div className="sc"><div className="sl">קרובים</div><div className="sv" style={{color:"var(--gold)"}}>{pu}</div></div></div>;})()}
+
+          <div className="search-bar"><Ico d="M11 3a8 8 0 110 16 8 8 0 010-16z M21 21l-4.35-4.35" size={16} color="var(--muted)"/><input placeholder="חיפוש רוכש..." value={searchQ} onChange={e=>setSearchQ(e.target.value)}/>{searchQ&&<span style={{cursor:"pointer",color:"var(--muted)"}} onClick={()=>setSearchQ("")}>✕</span>}</div>
+          <div className="ftabs">
+            {[["all","הכל"],["overdue","באיחור"],["upcoming","קרובים"],["ok","תקינים"]].map(([k,l])=><button key={k} className={`ftab ${filter===k?"active":""}`} onClick={()=>setFilter(k)}>{l}</button>)}
+          </div>
+
+          <div className="bg">{filterBuyers(curProj.buyers).map(b=><BuyerCard key={b.id} buyer={b}/>)}</div>
+          {filterBuyers(curProj.buyers).length===0&&<div style={{textAlign:"center",padding:40,color:"var(--muted)"}}>לא נמצאו רוכשים</div>}
+        </div>
+      </>}
+    </div>
+
+    {/* BUYER MODAL */}
+    {selBuyer&&<div className="overlay" onClick={()=>setSelBuyer(null)}><div className="modal" onClick={e=>e.stopPropagation()}>
+      <div className="modal-h"><h2>{selBuyer.name}</h2><button className="close-btn" onClick={()=>setSelBuyer(null)}>✕</button></div>
+      <div className="modal-b">
+        <div className="ds"><h4>פרטי רוכש</h4><div className="dg">
+          <div className="df"><label>שם</label><div className="val">{selBuyer.name}</div></div>
+          <div className="df"><label>יחידה</label><div className="val">{selBuyer.unit}</div></div>
+          <div className="df"><label>מחיר כולל</label><div className="val" style={{fontFamily:"Rubik"}}>{fmt(selBuyer.totalPrice)}</div></div>
+          <div className="df"><label>שולם</label><div className="val" style={{fontFamily:"Rubik",color:"var(--green)"}}>{fmt(selBuyer.payments.filter(x=>x.status==="paid").reduce((s,x)=>s+x.amount,0))}</div></div>
+        </div></div>
+        <div className="ds"><h4>לוח תשלומים ({selBuyer.payments.length})</h4>
+          {selBuyer.payments.map(pay=><div key={pay.id} className="pay-row">
+            <div className="pay-dot" style={{background:(SM[pay.status]||SM.pending).c}}/>
+            <div style={{flex:1,fontSize:12,fontWeight:600}}>{pay.label.substring(0,45)}{pay.label.length>45?"...":""}</div>
+            <div style={{fontFamily:"Rubik",fontWeight:600,fontSize:13}}>{fmt(pay.amount)}</div>
+            <Badge s={pay.status}/>
+          </div>)}
+          <div style={{marginTop:12,padding:"10px 14px",background:"var(--surface)",borderRadius:9,border:"1px solid var(--border)",display:"flex",justifyContent:"space-between"}}>
+            <span style={{fontSize:13,fontWeight:600}}>סה״כ שולם</span>
+            <span style={{fontFamily:"Rubik",fontSize:16,fontWeight:700,color:"var(--green)"}}>{fmt(selBuyer.payments.filter(x=>x.status==="paid").reduce((s,x)=>s+x.amount,0))} <span style={{fontSize:12,color:"var(--muted)",fontWeight:400}}>/ {fmt(selBuyer.totalPrice)}</span></span>
+          </div>
+        </div>
+        {selBuyer.payments.some(p=>p.statusNote)&&<div className="ds"><h4>הערות תשלומים</h4>
+          {selBuyer.payments.filter(p=>p.statusNote).map(p=><div key={p.id} style={{fontSize:12,color:"var(--sub)",marginBottom:6,padding:"6px 10px",background:"var(--card)",borderRadius:7,border:"1px solid var(--border)"}}><strong>{p.label.substring(0,30)}:</strong> {p.statusNote}</div>)}
+        </div>}
+      </div>
+    </div></div>}
+
+    {toast&&<div className="toast">{toast}</div>}
+  </>;
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
